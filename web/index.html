@@ -1,40 +1,74 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="lagoon">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <title>Compare Canadian Dental Care Plan use by province and age · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
   <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><nav><a href="#archive">Archive</a><a href="#notes">Sources</a></nav></header>
+<main id="main">
+<section class="hero">
+<div><p class="eyebrow">Health Canada &nbsp; / &nbsp; CDCP</p>
+<h1>{{TITLE}}</h1>
+<p class="intro">{{DESCRIPTION}}</p>
+{{COMMITMENTS}}
+</div>
+<svg viewBox="0 0 280 166" fill="none" aria-hidden="true"><ellipse cx="144" cy="87" rx="118" ry="72" fill="#9fe7c8" transform="rotate(-12 144 87)"/><g transform="rotate(-12 144 87)" stroke="#0d4946" stroke-linecap="round" stroke-width="4">
+<path d="M143 27C101 5 70 42 92 78C104 96 99 144 120 144C138 144 128 98 144 98C160 98 152 144 170 144C191 144 185 96 197 78C219 42 186 4 143 27Z" fill="#fff"/>
+<path d="M143 27Q150 31 157 31M115 44Q103 47 104 60"/>
+<path d="M210 42Q228 41 231 18Q233 41 252 42Q233 44 231 66Q229 44 210 42Z" fill="#ffe285" stroke-width="3"/>
+<path d="M67 64Q79 63 81 49Q83 63 95 64Q83 66 81 80Q79 66 67 64Z" fill="#ffe285" stroke-width="3"/></g></svg>
+</section>
+<p id="status" role="status">Opening Health Canada tables…</p>
+<noscript>Enable JavaScript to compare rates or open the official tables below.</noscript>
+<div id="app" hidden>
+<div class="controls">
+<label>Benefit period<select id="period"></select></label>
+<label>Province, territory group or age<select id="subject"></select></label>
+<button id="share">Copy link</button><button id="csv" class="primary">Export CSV ↓</button>
+</div>
+<div id="shortcuts" class="choices"></div>
+<section id="reading" aria-live="polite">
+<div><p class="eyebrow" id="cohort"></p><h2 id="name"></h2><p id="ratio"></p><p id="count"></p><p id="comparison"></p></div>
+<div><div id="dots" aria-hidden="true"></div><p class="legend" id="legend"></p></div>
+</section>
+<p id="scope" class="hint"></p>
+<section class="box">
+<div class="row"><h2>How does use compare?</h2><div class="choices"><button id="regions">By region</button><button id="ages">By age</button></div></div>
+<p class="hint" id="axis"></p>
+<div id="ranking"></div>
+<p class="hint">Select a row for details. The vertical line marks Canada’s share. For privacy, Health Canada combines the Northwest Territories, Nunavut and Yukon.</p>
+</section>
+<section class="box">
+<div class="row"><h2>Earlier benefit periods</h2><span class="quiet" id="context"></span></div>
+<p class="hint">Some older tables counted applicants approved for coverage. We keep that count separate and use enrolled members as the denominator wherever available.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Benefit periods"><table><thead><tr><th>Period</th><th>Enrolled</th><th>With claim</th><th>Share</th><th>Approved applicants</th></tr></thead><tbody id="history"></tbody></table></div>
+<p class="hint" id="ever"></p>
+</section>
+<section class="box" id="providers">
+<h2>Participating providers</h2>
+<p id="providerRegion" class="hint"></p>
+<div class="providerData" id="providerCounts"></div>
+<p class="hint">Some providers work in more than one region. We use the published totals. “&lt;10” is a small count and “N/A” means the source withheld the total. Neither implies zero. Participation alone cannot tell us whether a provider has appointments available.</p>
+</section>
+</div>
+<section id="archive">
+<div class="row"><h2>Saved editions</h2><label>Collection time<select id="edition"></select></label>
+<div class="inline"><a id="raw">Edition JSON</a><a href="./data/status.json">Archive index</a></div></div>
+<p id="stage" class="hint"></p><p class="hint">Last successful check <span id="checked"></span> UTC. Each edition retains the published figures available at collection time.</p>
+</section>
+<section id="notes"><h2>How to read the numbers</h2>
+<p>Source data come from <a href="https://www.canada.ca/en/services/benefits/dental/dental-care-plan/statistics.html">Health Canada’s CDCP statistics</a>. Divide enrolled members with at least one approved claim by all enrolled members for the same group and benefit period. A member with multiple claims counts once. Rates are calculated before rounding.</p>
+<p>The share is among plan members. It cannot tell us how many residents qualify, whether people needed care or why some members have yet to submit a claim. Age groups are national. Regional counts cover all ages.</p>
+<p>Selections stay in your browser. A copied link includes the selected group, period and edition. Source links open the publisher’s website. Data adapted under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Health Canada does not endorse this analysis.</p>
+</section>
+<!-- common-use-links -->
+</main><footer><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer>
+</body></html>

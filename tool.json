@@ -1,16 +1,27 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "dentalreach",
+  "title": "Dental Reach",
+  "description": "See how many Canadian Dental Care Plan members used their coverage. Compare provinces, territories and age groups with Canada.",
+  "category": "explorers",
+  "tags": [
+    "CDCP",
+    "Canadian Dental Care Plan",
+    "provincial",
+    "dental coverage",
+    "approved claims",
+    "Health Canada",
+    "oral health",
+    "seniors",
+    "dentists",
+    "Canada"
+  ],
+  "icon": "heart-pulse",
+  "url": "/dentalreach/",
+  "source": "https://github.com/jsdyer/dentalreach",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Health Canada reports Canadian Dental Care Plan enrolment, members with approved claims and participating providers."
   }
 }
